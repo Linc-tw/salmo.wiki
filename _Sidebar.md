@@ -1,4 +1,4 @@
-## [Home](https://github.com/Linc-tw/salmo/wiki)
+### [Home](https://github.com/Linc-tw/salmo/wiki)
 
 - [Prepare input files](https://github.com/Linc-tw/salmo/wiki/Prepare-input-files)
 - [Configure](https://github.com/Linc-tw/salmo/wiki/Configure)
