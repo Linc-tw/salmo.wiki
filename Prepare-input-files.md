@@ -1,10 +1,10 @@
-### What input files you need?
+## What input files you need?
 
 - Flask maps
 - Masks
 - Redshift distributions
 
-### How to generate Flask maps?
+## How to generate Flask maps?
 
 FITS file
 
@@ -19,7 +19,7 @@ Joint C_ell approach
 LOS approach
 
 
-### How to generate masks?
+## How to generate masks?
 
 FITS file
 
@@ -29,7 +29,7 @@ HEALPix
 
 nside, ring ordering
 
-### How to generate redshift distributions?
+## How to generate redshift distributions?
 
 ASCII file
 
