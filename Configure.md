@@ -35,56 +35,57 @@ Most information already specified in the `.par` file.
 `bin_z_map`: bin edge values for input map redshifts
 - If `N_z_map > 0`, `bin_z_map` should have `N_z_map+1` values.
 - If `N_z_map < 0`, redshifts are assumed to have equal binning. The first 3 values of `bin_z_map` are successively read as lower value, upper value, and binwidth. The other values are ignored.
-- Example 1, equal binning between 0.2 and 1:
+- Example 1, 8 equal bins between 0.2 and 1:
 ```
 N_z_map    -1
 bin_z_map  0.2  1.0  0.1
 ```
-- Example 2, unequal binning defined by edges:
+- Example 2, 4 unequal bins defined by edges:
 ```
 N_z_map    4
 bin_z_map  0.1  0.4  0.65  0.85  1.0
 ```
 
-```
-denPrefix	../demo/input/denMap
-					## [string] Prefix for input density maps
+`denPrefix`: prefix for input density maps  
+`lenPrefix`: prefix for input lensing maps
+- These can be a relative or an absolute path. 
+- The density map file name is composed of `denPrefix` + `runTag` + `_f1z%d.fits`.
+- The lensing map file name is composed of `lenPrefix` + `runTag` + `_f2z%d.fits`.
+- If `doLensing` does not have `1`, then `lenPrefix` can be empty.
 
-lenPrefix	../demo/input/lenMap
-					## [string] Prefix for input lensing maps
+`runTag`: tag for identifying different runs
+- This is specifically designed for running different mocks of identical settings.
+- Users only have to modify this variable to change file names.
 
-runTag		_run0
-					## [string] Tag for identifying different runs
-					##   Can be empty
-					##   File names for density maps are "%s%s_f1z%d.fits" % (denPrefix, runTag, j).
-					##   File names for lensing maps are "%s%s_f2z%d.fits" % (lenPrefix, runTag, j).
-```
 
 ## 3. Selection functions
-```
-nbTypes		2			## [int] Number of types of galaxies
-					##   Maximal value = 64
 
-maskPath	0	../demo/input/mask_type0.fits
-maskPath        1       ../demo/input/mask_type1.fits
-					## [1 int, 1 string] Index of type and path to mask for that type
-					##   The index starts from 0 and should not exceed nbTypes-1.
-					##   Have to be HEALPix maps in FITS format with the same nside
-					##   Have to be put after nbTypes
+`nbTypes`: number of types of galaxies
+- A "type" is a selection of galaxies sharing the same properties: mask, redshift distribution, number density, and shape noise.
+- If you are simulating for 2 surveys, you will naturally use different types.
+- If your survey has different patches and the properties are different, you can use different types.
+- If you split galaxies into 5 tomographic bins, then you might use at least 5 types.
+- If you have 2 surveys which have galaxies in common, you can reconstruct different selection functions for double- and single- selected galaxies, and treat them as different types.
+- The maximal number of types is 64. However, you will want to monitor your memories if you use more than 15 types.
 
-nOfZPath	0	../demo/input/nOfZ_hist_type0.dat
-nOfZPath        1       ../demo/input/nOfZ_hist_type1.dat
-					## [1 int, 1 string] Index of type and path to n(z) for that type
-					##   The index starts from 0 and should not exceed nbTypes-1.
-					##   All n(z) histogram needs to have the same redshift bins as defined by bin_z_map
-					##   Have to be ASCII files
-					##   Have to be put after nbTypes
 
-n_gal		0.01  0.1
-					## [float array | arcmin^-2] Galaxy number densities
-					##   The k-th value for type k galaxies
-					##   The length should be nbTypes.
-```
+`maskPath`: path to the mask for a given type  
+`nOfZPath`: path to the n(z) for a given type
+- These variables have to be followed by an integer, then a string.
+- `maskPath` and `nOfZPath` are actually 2 arrays of string. 
+- These needs to appear after `nbTypes` in `.par`, since _Salmo_ needs to read `nbTypes` first to allocate memories for arrays.
+- The integer is the index, starting from `0` and should not exceed `nbTypes-1`.
+- The string is the path to the mask or n(z) and can be relative or absolute.
+- See [Prepare input files](https://github.com/Linc-tw/salmo/wiki/Prepare-input-files) for the file formats.
+- All indices have to be specified.
+
+`n_gal`: galaxy number densities
+- This is a float array.
+- The unit is arcmin^-2.
+- The k-th value is for type k galaxies.
+- The array length has to be `nbTypes`.
+
+
 ## 4. Lensing & outputs
 ```
 doNoise		2			## [int] 0 = no, 1 = yes, 2 = output both
