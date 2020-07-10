@@ -12,28 +12,41 @@ Most information already specified in the `.par` file.
 
 ## 1. Generality
 
-`seed`		random			## [int or string] Seed for generating random numbers
-					##   If seed is int, suggested range = [0, 4294967295]
-					##   Put anything containing 'r' for a random seed
-verbose		0			## [int] 0 = default, 1 = all, 2 = no flush, 99 = silent
+`seed`: seed for random number generator
+- Take an integer or any string containing "r".
+- If any "r" is identified, _Salmo_ will set the seed to a random number between 0 and 4294967295.
+- Otherwise, it will interpret the value as an unsigned int32. Therefore, the suggested input value is between 0 and 4294967295.
+
+`verbose`: verbose option
+- `1`: all on 
+- `2`: switch off flushing
+- `99`: silent
+
 
 ## 2. Input maps
 
-nside		256			## [int] N_side of input maps
-					##   Has to be a power of 2
-N_z_map		-1			## [int] Number of redshift slices of maps
-					##   Can be negative (see bin_z_map)
-bin_z_map	0.0  0.6  0.2
-					## [float array] Bin edge values for input map redshifts
-					##   If N_z_map > 0, bin_z_map should have N_z_map + 1 values.
-					##   If N_z_map < 0, the first 3 values are successively read as z_map_min, z_map_max, dz_map.
-					##   Example:
-					##     N_z_map    -1
-					##     bin_z_map  0.2  1.0  0.1
-					##   Example:
-					##     N_z_map    4
-					##     bin_z_map  0.1  0.4  0.65  0.85  1.0
+`nside`: N_side parameter of HEALPix input maps
+- It has to be a power of 2.
 
+`N_z_map`: number of redshift slices of maps
+- This determines how much you want to slice your universe.
+- It can be `-1`. See `bin_z_map` for details.
+
+`bin_z_map`: bin edge values for input map redshifts
+- If `N_z_map > 0`, `bin_z_map` should have `N_z_map+1` values.
+- If `N_z_map < 0`, redshifts are assumed to have equal binning. The first 3 values of `bin_z_map` are successively read as lower value, upper value, and binwidth. The other values are ignored.
+- Example 1, equal binning between 0.2 and 1:
+```
+N_z_map    -1
+bin_z_map  0.2  1.0  0.1
+```
+- Example 2, unequal binning defined by edges:
+```
+N_z_map    4
+bin_z_map  0.1  0.4  0.65  0.85  1.0
+```
+
+```
 denPrefix	../demo/input/denMap
 					## [string] Prefix for input density maps
 
@@ -45,9 +58,10 @@ runTag		_run0
 					##   Can be empty
 					##   File names for density maps are "%s%s_f1z%d.fits" % (denPrefix, runTag, j).
 					##   File names for lensing maps are "%s%s_f2z%d.fits" % (lenPrefix, runTag, j).
+```
 
 ## 3. Selection functions
-
+```
 nbTypes		2			## [int] Number of types of galaxies
 					##   Maximal value = 64
 
@@ -70,9 +84,9 @@ n_gal		0.01  0.1
 					## [float array | arcmin^-2] Galaxy number densities
 					##   The k-th value for type k galaxies
 					##   The length should be nbTypes.
-
+```
 ## 4. Lensing & outputs
-
+```
 doNoise		2			## [int] 0 = no, 1 = yes, 2 = output both
 doWgt		1			## [int] 0 = no, 1 = yes
 signConv	1			## [int] 0 = athena, 1 = treecorr
@@ -96,9 +110,10 @@ outStyle	64			## [int] Output style
 					##    1 = all galaxies in one file
 					##    2 = two files, one w/ lensing, one w/o
 					##   64 = one file per type
+```
 
 ## 5. Variable depth
-
+```
 doVariableDepth		0		## [int] 0 = no, 1 = apply the below settings
 
 nbDepthMaps	0			## [int] Number of depth maps
@@ -128,5 +143,5 @@ b_sigma_eps
 #VD_nOfZPath	1	-
 					## [1 int, 1 string] Path to variable depth n(z)
 					##   index = ind_depth + ind_tomo * N_depth
-
+```
 
