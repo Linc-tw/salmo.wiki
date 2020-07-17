@@ -145,5 +145,5 @@ def subtractNoise(g_1, g_2, eps_1, eps_2):
 
 For a normal usage, just put `doVariableDepth=0` and do not worry about this section. 
 
-For advanced users who want to account for variable spatial selection, please read the [dedicated page](https://github.com/Linc-tw/salmo/wiki/Variable-spatial-selection).
+For advanced users who want to account for spatial variability of a survey, please read the [dedicated page](https://github.com/Linc-tw/salmo/wiki/Spatial-variability).
 
