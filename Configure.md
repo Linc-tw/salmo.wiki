@@ -15,7 +15,7 @@ Most information already specified in the `.par` file.
 `seed`: seed for random number generator
 - Take an integer or any string containing "r".
 - If any "r" is identified, _Salmo_ will set the seed to a random number between 0 and 4294967295.
-- Otherwise, it will interpret the value as an unsigned int32. Therefore, the suggested input value is between 0 and 4294967295.
+- Otherwise, it will interpret the value as an `uint32` (unsigned 32-bit integer). Therefore, the suggested input value is between 0 and 4294967295 (2^32-1).
 
 `verbose`: verbose option
 - `1`: all on 
@@ -25,7 +25,7 @@ Most information already specified in the `.par` file.
 
 ## 2. Input maps
 
-`nside`: N_side parameter of HEALPix input maps
+`nside`: _N\_side_ parameter of HEALPix input maps
 - It has to be a power of 2.
 
 `N_z_map`: number of redshift slices of maps
@@ -70,79 +70,80 @@ bin_z_map  0.1  0.4  0.65  0.85  1.0
 
 
 `maskPath`: path to the mask for a given type  
-`nOfZPath`: path to the n(z) for a given type
+`nOfZPath`: path to the _n(z)_ for a given type
 - These variables have to be followed by an integer, then a string.
 - `maskPath` and `nOfZPath` are actually 2 arrays of string. 
 - These needs to appear after `nbTypes` in `.par`, since _Salmo_ needs to read `nbTypes` first to allocate memories for arrays.
 - The integer is the index, starting from `0` and should not exceed `nbTypes-1`.
-- The string is the path to the mask or n(z) and can be relative or absolute.
+- The string is the path to the mask or _n(z)_ and can be relative or absolute.
 - See [Prepare input files](https://github.com/Linc-tw/salmo/wiki/Prepare-input-files) for the file formats.
 - All indices have to be specified.
 
 `n_gal`: galaxy number densities
-- This is a float array.
+- This is a `float` array.
 - The unit is arcmin^-2.
-- The k-th value is for type k galaxies.
+- The _k_-th value is for type _k_ galaxies.
 - The array length has to be `nbTypes`.
 
 
 ## 4. Lensing & outputs
+
+`doNoise`: decide which signals to compute
+- `0`: output noise-free lensing signal
+- `1`: output noisy lensing signal
+- `2`: output both noise-free and noisy signals in catalogues
+- Users can retrieve pure shape noise from the outputs of option `2`. Let `g_1` and `g_2` be the noise-free signal. Let `eps_1` and `eps_2` be the noisy signal. Shape noise can be obtained from the following `python` script:
+```python
+def subtractNoise(g_1, g_2, eps_1, eps_2):
+  g   = g_1 + 1j * g_2
+  g_c = g_1 - 1j * g_2
+  eps = eps_1 + 1j * eps_2
+  
+  e = (eps - g) / (1.0 - g_c*eps)
+  e = np.array([e.real, e.imag])
+  return e 
 ```
-doNoise		2			## [int] 0 = no, 1 = yes, 2 = output both
-doWgt		1			## [int] 0 = no, 1 = yes
-signConv	1			## [int] 0 = athena, 1 = treecorr
 
-sigma_eps	0  0.29
-					## [float array] Ellipticity dispersion, sigma_eps^2 = 0.5 * (<epsilon_1^2> + <epsilon_2^2>) = sigma_kappa^2
-					##   The k-th value for type k galaxies
-					##   The length should be nbTypes.
-					##   Ignored if doNoise = 0
+`doWgt`: decide whether to output weights
+- `0`: no weight column
+- `1`: output uniform weight for all galaxies
+- This is for creating a dummy `weight` column to avoid I/O problems from other scripts. Sophisticated weight sampling has not yet been implemented.
 
-doLensing	0  1
-					## [int array] 0 = no, 1 = yes
-					##   The k-th value for type k galaxies
-					##   The length should be nbTypes.
+`signConv`: sign convention for lensing signal
+- `0`: The shear phase angle is defined with regard to the East (increasing RA).
+- `1`: The shear phase angle is defined with regard to the West (decreasing RA).
+- If you use _Athena_ to calculate shear correlations, use `signConv=0`.
+- If you use _TreeCorr_ to calculate shear correlations, use `signConv=1`.
+- If you use `flip='geo'` in _healpy_ to visualize catalogues, use `signConv=0`.
+- If you use `flip='astro'` in _healpy_ to visualize catalogues, use `signConv=1`.
 
-outPrefix	../demo/output/galCat
-					## [string] Prefix for output files
-					##   Output file names are "%s%s%s.fits" % (outPrefix, runTag, fileTag) where fileTag is generated automatically.
+`sigma_eps`: ellipticity dispersion
+- This is a `float` array.
+- The _k_-th value is for type _k_ galaxies.
+- The array length has to be `nbTypes`.
+- The dispersion is for single component. This means _sigma_eps^2 := 0.5 * (<epsilon_1^2> + <epsilon_2^2>)_.
+- This variable is ignored if `doNoise=0`.
 
-outStyle	64			## [int] Output style
-					##    1 = all galaxies in one file
-					##    2 = two files, one w/ lensing, one w/o
-					##   64 = one file per type
-```
+`doLensing`: decide whether to compute lensing signals
+- This is an array of `0` or `1`.
+- The _k_-th value is for type _k_ galaxies.
+- The array length has to be `nbTypes`.
+- `0`: no lensing
+- `1`: do lensing
+- If all values are `0`, _Salmo_ can be executed without providing lensing maps.
+
+`outPrefix`: prefix for output files
+- Output file names are `outPrefix` + `runTag` + `fileTag` + `.fits`. Here `fileTag` is generated automatically depending on `outStyle`.
+
+`outStyle`: output style
+- `1`: put all galaxies in one file
+- `2`: put all `doLensing=0` galaxies in one file, all `doLensing=1` galaxies in another
+- `64`: one file per type
+
 
 ## 5. Variable depth
-```
-doVariableDepth		0		## [int] 0 = no, 1 = apply the below settings
 
-nbDepthMaps	0			## [int] Number of depth maps
-#depthMapPath	0	-
-#depthMapPath	1	-
-					## [1 int, 1 string] Index of type and path to depth map for that type
+For a normal usage, just put `doVariableDepth=0` and do not worry about this section. 
 
-N_depth		0			## [int] Number of depth bins
-bin_depth	
-					## [int] Bin edge values for depth bins
-
-nbTomo		0			## [int] Number of tomographic bins
-a_n_gal		
-					## [int array] Slope parameters for n_gal = a*depth + b
-					##   The k-th value for the k-th tomographic bin
-b_n_gal		
-					## [int array] Intercept parameters for n_gal = a*depth + b
-					##   The k-th value for the k-th tomographic bin
-a_sigma_eps	
-					## [int array] Slope parameters for sigma_eps = a*depth + b
-					##   The k-th value for the k-th tomographic bin
-b_sigma_eps	
-					## [int array] Intercept parameters for sigma_eps = a*depth + b
-					##   The k-th value for the k-th tomographic bin
-
-#VD_nOfZPath	0	-
-#VD_nOfZPath	1	-
-					## [1 int, 1 string] Path to variable depth n(z)
-					##   index = ind_depth + ind_tomo * N_depth
-```
+For advanced users who want to account for variable spatial selection, please read the [dedicated page](https://github.com/Linc-tw/salmo/wiki/Variable-spatial-selection).
 
