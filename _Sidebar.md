@@ -1,5 +1,6 @@
 ### [Home](https://github.com/Linc-tw/salmo/wiki)
 - [Prepare input files](https://github.com/Linc-tw/salmo/wiki/Prepare-input-files)
 - [Configure](https://github.com/Linc-tw/salmo/wiki/Configure)
+  - [Variable spatial selection](https://github.com/Linc-tw/salmo/wiki/Variable-spatial-selection)
 - [Execute](https://github.com/Linc-tw/salmo/wiki/Execute)
 - [Develop](https://github.com/Linc-tw/salmo/wiki/Develop)
