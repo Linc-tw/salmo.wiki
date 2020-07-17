@@ -1,4 +1,4 @@
-This page is dedicated to the last section of _Salmo_ `.par` file, namely "variable depth".
+This page is dedicated to the last section of _Salmo_ `.par` file, namely "variable depth". You do not need to read this page to make _Salmo_ work. Only worry about this if you dream of generating fancy mocks.
 
 ## Context
 
@@ -6,9 +6,9 @@ Let's assume that for some reasons, some key properties of our survey have some 
 
 To account for this scenario, the most intuitive way is to use `nbTypes`, `maskPath`, and `nOfZPath` to specify all sub-populations. Now the problem is, if you have _M_ tomographic bins and want to do the same for each bin, you will end up with _N*M_ types of galaxies. Due to speed and memories, _Salmo_ can become difficult to handle if _N*M_ is too large.
 
-The solution to this is a mechanism to deal with variable spatial selection separately. The framework in which the author used this was for "variable depth" of the KiDS survey, where different pointings have different "observing depths". This introduces a spatial variation of galaxy number density and shape noise. 
+The solution to this is a mechanism to deal with spatial variability separately. The framework in which the author used this was for "variable depth" of the KiDS survey, where different pointings have different "observing depths". This introduces a spatial variation of galaxy number density and shape noise. 
 
-In the following I will explain how to configure the variable depth section of _Salmo_ and show how this can be extended to other variable spatial selection.
+In the following I will explain how to configure the variable depth section of _Salmo_ and show how this can be extended to other spatial selections.
 
 ## How to configure variable depth?
 
@@ -70,9 +70,9 @@ Let's summarize. Given a tomographic bin, _Salmo_ looks for the corresponding `a
 When the loops over pixels, depth maps, and tomographic bins are complete, we obtain a full-sky mock catalogue. If `outStyle=64`, then each tomographic bin of each depth map will be considered as a type. Although we explicitly define depth bins in the process, its impact on catalogues becomes implicit in the end.
 
 
-## What about more general variable spatial selection?
+## What about more general spatial variability?
 
-You might have a survey which has a strong spatial selection effect. Its galaxy density which depends on other stuffs, not depth (let's forget shape noise for the moment). The dependence is not even linear, but you still want to teach _Salmo_ to account for it. What to do? Is it possible?
+You might have a survey which has a strong spatial selection effect. Its galaxy density depends on other stuffs, not depth (let's forget shape noise for the moment). The dependence is not even linear, but you still want to teach _Salmo_ to account for it. What to do? Is it possible?
 
 Short answer: yes, it's possible.
 
