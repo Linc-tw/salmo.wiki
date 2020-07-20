@@ -1,4 +1,4 @@
-Most information already specified in the `.par` file.
+Most information is already specified in the `.par` file.
 
 ## `.par` file convention
 
