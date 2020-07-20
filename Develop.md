@@ -1,4 +1,4 @@
-This is a page of some simple descriptions of source codes for developers.
+Contributions to _Salmo_ development are welcome. So far this page is just composed of some simple descriptions of source codes. More contents will be added when they are urged.
 
 ## List of files
 
@@ -78,7 +78,8 @@ void set_gal_t(gal_t *g, double RA, double DEC, double z, double p, long long pi
 
 This function appends a new galaxy to a list. `set_gal_t` is called inside this one:
 ```C
-void append_gal_list(gal_list *gList, double RA, double DEC, double z, double p, long long pix, double sigma_eps);
+void append_gal_list(gal_list *gList, double RA, double DEC, double z, double p, 
+                     long long pix, double sigma_eps);
 ```
 
 This function deals with position sampling. It calls `patchSampling3` from `HEALPixFunctions.c` to assign a galaxy position:
