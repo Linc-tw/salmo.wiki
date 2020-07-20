@@ -1,5 +1,3 @@
-**This wiki is still under construction.**
-
 Welcome to the _Salmo_ wiki!
 
 By visiting this page, you will learn how to 
