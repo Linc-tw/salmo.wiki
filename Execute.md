@@ -49,13 +49,11 @@ By executing this, all masks are assumed to be binary (either 0 or 1). Then _Sal
 
 The lensing maps are interpreted as **at the upper edges** of redshift bins, **not** at the center of bins. If users use _Flask_ to generate lensing maps, they have to be obtained from the LOS approach.
 
-### `TASK=3`
+### `TASK=3` (recommended)
 
-By executing this, masks can be non-binary. The mask values are interpreted as "ratio to the mean density". That means, if the underlying matter density is the same, then on average one would expect 3 times more galaxies in a pixel of `1.5` than another of `0.5`. If you want to use this property to elegantly account for some spatial variability of your survey, beware that the average non-zero value of your mask should be `1.0`. Otherwise, the output galaxy density will not match to the input `n_gal`.
+By executing this, masks can be non-binary. The mask values are interpreted as **ratio of the local density to the mean density**. The sum of mask values is proportional to the effective survey area. See [Prepare input files](https://github.com/Linc-tw/salmo/wiki/Prepare-input-files/) for details.
 
 For the lensing map part, it is identical to `TASK=2`.
-
-This task is the recommended option.
 
 ### `TASK=4`
 
