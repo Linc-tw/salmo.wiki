@@ -9,13 +9,24 @@ Users can find example files in `demo/input`.
 
 The easiest way is to use [_Flask_](https://github.com/hsxavier/flask). The code is very user-friendly.
 
-### Caveats
+### Choose wisely how to generate maps
 
-There exist 2 approaches to generate _Flask_ maps: (1) joint _C\_ell_ approach (default) and (2) line-of-sight (LOS) approach. The first approach is _Flask_'s default in the demo. However, it can encounter the _C\_ell_ regularization problem and fail to generate maps. This problem often occurs when _ell_ is high. Please read _Flask_'s documentation for details.
+There exist 2 approaches to generate _Flask_ maps: (1) joint _C\_ell_ approach and (2) line-of-sight (LOS) approach. The first approach is _Flask_'s default in the demo. However, it can encounter the _C\_ell_ regularization problem and fail to generate maps. This problem often occurs when _ell_ is high. Please read _Flask_'s documentation for details.
 
 To successfully run _Flask_ in the LOS approach, it is not enough to change `DENS2KAPPA` from `0` to `1` in _Flask_'s `.config`. Users have to change the `FIELDS_INFO` file as well. All rows of `field type = 2` should be removed. Otherwise, _Flask_ will still look for lensing _C\_ell_ and use the joint _C\_ell_ approach to create a set of lensing maps, before duplicating them with the LOS approach.
 
 As far as _Salmo_ is concerned, users should use different `TASK` if the input _Flask_ maps are generated in different approaches. The reason is that in the joint _C\_ell_ approach, the lensing maps are interpreted as values **at the center** of redshift bins; while in the LOS approach, values are as if evaluated **at the upper edges** of redshift bins. Users should be careful about consistency.
+
+### Deal with galaxy bias
+
+If you assume a galaxy bias of 1 and the Poisson process for sampling, then you can directly sample galaxies from matter density maps of _Flask_. However, if the bias is different from 1, matter density maps and galaxy density maps do not coincide anymore. 
+
+A straightforward way is to account for bias is to use directly galaxy-galaxy, galaxy-lensing, and lensing-lensing _C\_ell_ to generate maps, although this only works for the joint _C\_ell_ approach. For the LOS approach, I provide here a method to account for a constant galaxy bias.
+
+Users should use matter-matter _C\_ell_ to generate _Flask_maps. _Flask_ has to be called twice. The first call creates galaxy density maps without lensing maps, by scaling the matter-matter _C\_ell_ by bias-squared using `SCALE_CLS`. The seed has to be documented. In the second call, we use the same seed and creates lensing maps using the LOS approach. We thus obtain coherent galaxy density and lensing maps.
+
+Please see `demo/flask_salmo_wrapper.py` for details.
+
 
 ### If not generated from _Flask_
 
