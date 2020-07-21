@@ -21,12 +21,11 @@ As far as _Salmo_ is concerned, users should use different `TASK` if the input _
 
 If you assume a galaxy bias of 1 and the Poisson process for sampling, then you can directly sample galaxies from matter density maps of _Flask_. However, if the bias is different from 1, matter density maps and galaxy density maps do not coincide anymore. 
 
-A straightforward way is to account for bias is to use directly galaxy-galaxy, galaxy-lensing, and lensing-lensing _C\_ell_ to generate maps, although this only works for the joint _C\_ell_ approach. For the LOS approach, I provide here a method to account for a constant galaxy bias.
+To account for galaxy bias in the joint _C\_ell_ approach, users need to provide galaxy-galaxy, galaxy-lensing, and lensing-lensing _C\_ell_ as inputs to generate maps.
 
-Users should use matter-matter _C\_ell_ to generate _Flask_maps. _Flask_ has to be called twice. The first call creates galaxy density maps without lensing maps, by scaling the matter-matter _C\_ell_ by bias-squared using `SCALE_CLS`. The seed has to be documented. In the second call, we use the same seed and creates lensing maps using the LOS approach. We thus obtain coherent galaxy density and lensing maps.
+In the LOS approach, users need to call _Flask_ twice. The first call creates galaxy density maps with galaxy _C\_ell_. The random seed has to be documented. In the second call, we use the same seed to create proper matter density maps with matter _C\_ell_. Then we generate lensing maps from LOS integrations. If the seed is the same, the galaxy and lensing maps thus obtained will be coherent.
 
-Please see `demo/flask_salmo_wrapper.py` for details.
-
+If the galaxy bias is not 1 but a different constant, then only matter _C\_ell_ is required as we can use `SCALE_CLS` in _Flask_ to scale it. Still 2 _Flask_ calls: the first one with `SCALE_CLS` set to bias-squared, and the second one without scaling but with the same seed. This has been implemented in `demo/flask_salmo_wrapper.py`. Please see [Run demo scripts](https://github.com/Linc-tw/salmo/wiki/Run-demo-scripts) for details.
 
 ### If not generated from _Flask_
 
