@@ -1,6 +1,6 @@
 In `demo`, users can find 4 `python` scripts. It is not necessary to run _Salmo_ through scripts. These rather provide examples for users who want to set up their own analyses.
 
-Usage:
+The required `python` libraries are `numpy`, `astropy` (for FITS I/O), `healpy`, and `matplotlib` (only for visualization). To run scripts, one should execute:
 ```bash
 $ cd demo
 $ python file_preparation.py
@@ -41,5 +41,11 @@ $ ./salmo default 3 seed=2718281828
 The first one will overwrite existing _flask_ maps and create new catalogues. The second will only provide the latter. In both cases, the new galaxy catalogues are supposed to be identical to `output/galCat_ref_type%d.fits`.
 
 ### `visualization.py`
+
+The visualization script generates 4 figures. For both types (0 and 1) of galaxies, each has a mask comparison and a redshift comparison. The mask comparison visualizes the mask and compare it with the positions of the generated galaxies. The redshift comparison shows the reconstructed distribution with the input histogram.
+
+A copy of 4 figures can be found in `demo/plots`. Note that `nOfZ_comp_type1.png` shows on purpose an inconsistency between the input and output. 
+
+Why does this happen? Because we have chosen `0.0, 0.2, 0.4, 0.6` as the redshift bin edges for input maps. Within the bin `[0.2, 0.4]`, _Salmo_ will read the input histogram, integrate over this interval, but forget the exact distribution and consider it uniform. TBC
 
 
