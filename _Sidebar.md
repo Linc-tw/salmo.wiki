@@ -3,4 +3,5 @@
 - [Configure](https://github.com/Linc-tw/salmo/wiki/Configure)
   - [Spatial variability](https://github.com/Linc-tw/salmo/wiki/Spatial-variability)
 - [Execute](https://github.com/Linc-tw/salmo/wiki/Execute)
+- [Run demo scripts](https://github.com/Linc-tw/salmo/wiki/Run-demo-scripts)
 - [Develop](https://github.com/Linc-tw/salmo/wiki/Develop)
