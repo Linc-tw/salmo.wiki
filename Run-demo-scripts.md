@@ -44,8 +44,9 @@ The first one will overwrite existing _flask_ maps and create new catalogues. Th
 
 The visualization script generates 4 figures. For both types (0 and 1) of galaxies, each has a mask comparison and a redshift comparison. The mask comparison visualizes the mask and compare it with the positions of the generated galaxies. The redshift comparison shows the reconstructed distribution with the input histogram.
 
-A copy of 4 figures can be found in `demo/plots`. Note that `nOfZ_comp_type1.png` shows on purpose an inconsistency between the input and output. 
+A copy of 4 figures can be found in `demo/plots`. Users are free to hack this plotting script to create their own ones.
 
-Why does this happen? Because we have chosen `0.0, 0.2, 0.4, 0.6` as the redshift bin edges for input maps. Within the bin `[0.2, 0.4]`, _Salmo_ will read the input histogram, integrate over this interval, but forget the exact distribution and consider it uniform. TBC
+In `nOfZ_comp_type1.png`, one may see that the input redshift is not fully consistent with the output. This is an example that I provide on purpose as a bad configuration of _Salmo_.
 
+Why does this happen? Because we have chosen 0.0, 0.2, 0.4, and 0.6 as the redshift bin edges for input maps. Whatever the resolution of the redshift histogram is, _Salmo_ will consider it to be flat within each map redshift bin. The flattened distribution is such that the integrated value stays unchanged. In our example, the redshift of type 1 galaxies is 0 on [0.2, 0.3], and uniform but non-zero on [0.3, 0.4]. The mean value on [0.2, 0.4] is therefore half of the non-zero value, and this is what we observe from the reconstruction. As a result, users should be careful about the choice of map redshift bins. 
 
